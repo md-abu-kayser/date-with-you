@@ -4,8 +4,8 @@ const AppState = {
   food: null,
   date: null,
   time: null,
-  calMonth: 8, // August (0-indexed)
-  calYear: 2026,
+  calMonth: new Date().getMonth(),
+  calYear: new Date().getFullYear(),
 };
 
 // ---------- DOM References ----------
@@ -299,8 +299,8 @@ function resetApp() {
   AppState.food = null;
   AppState.date = null;
   AppState.time = null;
-  AppState.calMonth = 5;
-  AppState.calYear = 2026;
+  AppState.calMonth = today.getMonth();
+  AppState.calYear = today.getFullYear();
   foodItems.forEach((el) => el.classList.remove("selected"));
   foodNextBtn.disabled = true;
   foodError.classList.add("hidden");
